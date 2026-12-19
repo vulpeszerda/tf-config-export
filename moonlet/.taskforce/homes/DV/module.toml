@@ -1,0 +1,60 @@
+interface = "taskforce/1"
+id = "DV"
+version = "0.1.0"
+prefix = "DV"  # 티켓 번호 접두어(DV-12) — 내부 항목, 바꾸면 새 티켓부터
+summary = "구축·운영 — 승인된 모듈을 설치·반영하고, 엔진 문제를 GitHub issue로 올린다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "2h"  # moonlet-fix의 Gradle 빌드가 30분을 넘을 수 있다(AR-1)
+concurrency = 7  # 개발 자리 6 + 운영 몫 1, LEADER-477(DV-440, DV-435 이어서). 개발 자리 수 = IssueWatcher MAX_IN_PROGRESS(6). 함께 돌 때 지킬 것은 moonlet-fix 스킬 "개발 자리"
+
+[[accepts]]
+kind = "build"
+schema = "schemas/build.json"
+
+[[accepts]]
+kind = "engine-issue"
+schema = "schemas/engine-issue.json"
+
+[[accepts]]
+kind = "ops"
+schema = "schemas/ops.json"
+
+[[accepts]]
+kind = "moonlet-fix"
+schema = "schemas/moonlet-fix.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"
+
+[[timers]]
+name = "release-batch"
+cron = "*/30 * * * *"  # 앱 배포 묶기(DV-261) — 배포할 것이 없거나 아직 기다릴 때는 [gates]가 claude 없이 끝낸다
+
+[[timers]]
+name = "build-clean"
+cron = "15 * * * *"  # DV-678: 끝난 worktree·남은 IDLE daemon 정리 — [gates]가 늘 claude 없이 끝낸다
+
+[[timers]]
+name = "gpu-watch"
+cron = "*/5 * * * *"  # DV-1839: GPU 디스패처 멈춤 감시 — 정상이면 [gates]가 claude 없이 끝낸다(멈추면 그 실행이 skills/gpu-dispatcher 대로, UP-327 A)
+
+[[timers]]
+name = "cond-watch"
+cron = "3,13,23,33,43,53 * * * *"  # DV-1848: 며칠 기다리는 조건을 tf await(실행 자리) 대신 본다 — [gates]가 claude 없이 끝낸다
+
+[[timers]]
+name = "screen-verify"
+cron = "7,27,47 * * * *"  # DV-5945(LEADER-1238): 머지된 화면 변경 묶음 검증 — 조건(3건·24시간·집주인 지적)이 안 차면 [gates]가 claude 없이 끝낸다
+
+[[timers]]
+name = "claude-token"
+cron = "9,19,29,39,49,59 * * * *"  # DV-7630(UP-379 가): 1년 토큰 파일 변화 → tf restart, 쓴 날+11개월 → /Leader 알림. 평소 [gates]가 claude 없이 끝낸다
+
+# (빌드 자리 3개 시험 측정 타이머 build-measure는 DV-1004가 재서(3개 유지, /Leader에 report) 지웠다.
+#  DV-665 후속 측정 타이머 ts-measure는 DV-777이 재서(/Leader에 report, LEADER-720) 지웠다.
+#  Windows 산출물 저장 한도 점검 타이머 actions-quota도 없앴다 — MSI를 draft 릴리스로 넘겨 artifact를 안 쓴다, DV-525.
+#  Windows가 뒤처지면 release-due가 windows 앱으로 따로 띄운다.)

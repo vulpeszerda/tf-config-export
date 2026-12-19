@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": [],
+  "properties": {
+    "directive": {"type": "string", "description": "Leader 지시 티켓 ID — /DV moonlet-fix에 그대로 넘긴다(상시 머지 승인 LEADER-96·569)"},
+    "issue": {"type": "integer", "description": "Moonlet GitHub issue 번호"},
+    "route": {"type": "string", "description": "SDUI 경로 또는 native:<파일>"},
+    "request": {"type": "string", "description": "요청 원문 요약"},
+    "open_dv": {"type": "string", "description": "묶을 열린 /DV 티켓 ID — 있으면 새 moonlet-fix를 보내지 않는다"}
+  }
+}

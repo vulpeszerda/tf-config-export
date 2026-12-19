@@ -1,0 +1,12 @@
+# 허용 목록 — 쓰면 기본 목록(tf·Read·Write·Edit·Glob·Grep)을 대체하므로 기본 목록도 함께 적는다(AR-47).
+allowed_tools = [
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  # 읽기만 하는 기본 명령 — LEADER-833·DV-992. 쓰기 꼴이 있는 것은 뺐다:
+  # sort(-o)·uniq(둘째 인자)·find(-delete·-exec)·sed(-i)·awk(system)·file(-C)·date(-s, 그래서 인자 없는 date만)·xargs·env·sh·python3.
+  "Bash(ls:*)", "Bash(wc:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(cat:*)", "Bash(diff:*)",
+  "Bash(stat:*)", "Bash(pwd)", "Bash(date)", "Bash(which:*)",
+]
+
+# 사전 확인 — 지난 성장 점검 뒤 층에 처리된 일이 없으면 claude 없이 끝낸다(issue #397). {packs} = 설치된 tf의 코어 팩 경로(issue #263)
+[gates]
+growth-check = ["python3", "{packs}/AR/tools/growth-gate.py"]

@@ -1,0 +1,27 @@
+interface = "taskforce/1"
+id = "UX"
+version = "0.1.0"
+prefix = "UX"  # 티켓 번호 접두어(UX-12)
+summary = "Moonlet 화면 설계·디자인 점검 — 화면이 바뀌는 일을 구현 전에 받아 명세(큰 것은 시안 결정 요청을 거쳐)를 /DV에 넘기고, 화면을 살펴 디자인 문제를 비교 그림과 함께 개선안으로 낸다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "30m"
+concurrency = 1
+
+[[accepts]]
+kind = "screen-review"
+schema = "schemas/screen-review.json"
+
+[[accepts]]
+kind = "ui-design"  # 화면이 바뀌는 Moonlet 일을 구현 전에 받는다(집주인 지시 LEADER-734)
+schema = "schemas/ui-design.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"
+
+[[timers]]
+name = "sweep"
+cron = "0 10,22 * * *"  # 매일 10시·22시(하루 2회, 사람 지시 LEADER-79), 화면 1개(AR-2 2절)

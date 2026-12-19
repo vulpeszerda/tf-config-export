@@ -1,0 +1,25 @@
+allowed_tools = [
+  "Bash(tf:*)", "Bash(gh issue:*)",
+  # 개선 판정 관문 라벨(tftf·accepted·on-hold) 만들기(LEADER-33)
+  "Bash(gh label:*)",
+"Read", "Write", "Edit", "Glob", "Grep",
+  # engine-fix(T-0101): 홈 안 복제본에서 브랜치·테스트·PR·머지, 엔진 코드 최신화, 재시작
+  "Bash(git:*)", "Bash(gh repo clone:*)", "Bash(gh pr:*)", "Bash(cd:*)",
+  "Bash(PYTHONPATH=.:tests python3 -m unittest:*)", "Bash(python3 -m unittest:*)",
+  # 머지 후 venv 설치본 최신화(T-000088). 재시작은 tf restart(Bash(tf:*)에 포함)
+  "Bash(/Users/stella/workspace/tftf/.venv/bin/pip install -q --force-reinstall --no-deps \"git+ssh://git@github.com/vulpeszerda/taskforce-engine.git@main\")",
+  # engine-fix의 기계적 단계(준비·rebase·테스트·머지·정리·재설치·검증·base)를 한 번에(DV-289)
+  "Bash(python3 tools/engine-fix.py:*)",
+  # agentport issue(LEADER-1213) 실측: 코딩 에이전트 CLI와, 임시 HOME 같은 환경을 줘서 부르는 실측 스크립트 한 자리
+  "Bash(codex:*)", "Bash(kimi:*)", "Bash(grok:*)", "Bash(python3 tools/agentport-probe.py:*)",
+]
+
+# 보이는 도구(issue #196·#285) — 큰 구현을 서브에이전트로 나누려고 Agent를 연다(MODULE.md "어떻게 판단하나").
+# tools를 주면 이 목록만 보이니 쓰는 도구와 스킬용 Skill도 함께 적는다.
+tools = ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill", "Agent"]
+
+# 사전 확인 — 종료 코드 0(새 버전·넘길 팩 변경 없음)이면 claude를 쓰지 않고 끝낸다(issue #120, DV-87)
+[gates]
+upgrade-check = ["tf", "engine-upgrade", "--check"]
+# ops action=issue_verdict + data.verdict면 라벨·판정 코멘트를 스크립트가 반영하고 0, 그 밖은 1로 claude에게(DV-245)
+ops = ["python3", "tools/issue-verdict-gate.py"]

@@ -1,0 +1,30 @@
+interface = "taskforce/1"
+id = "DV"
+version = "0.1.0"
+prefix = "DV"  # 티켓 번호 접두어(DV-12) — 내부 항목, 바꾸면 새 티켓부터
+summary = "구축·운영 — 승인된 모듈을 설치·반영하고, 엔진 문제를 GitHub issue로 올린다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "30m"
+
+[[timers]]
+name = "upgrade-check"  # tf 새 버전 확인(issue #120) — agent.toml gates가 먼저 보고, 할 것이 없으면 claude 없이 끝난다
+every = "1d"
+
+[[accepts]]
+kind = "build"
+schema = "schemas/build.json"
+
+[[accepts]]
+kind = "engine-issue"
+schema = "schemas/engine-issue.json"
+
+[[accepts]]
+kind = "ops"
+schema = "schemas/ops.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"

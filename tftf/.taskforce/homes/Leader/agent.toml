@@ -1,0 +1,19 @@
+allowed_tools = [
+  "Bash(tf:*)",
+  "Read", "Write", "Edit", "Glob", "Grep",
+  # @up 보고 HTML 공유(LEADER-833, DV-59) — 이 Mac 전용 래퍼
+  "Bash(/Users/stella/workspace/tftf/.taskforce/homes/DV/tools/share-file:*)",
+  # tf issue·PR 판정 때 원문 읽기·중복 검색 — 읽기 전용만(LEADER-1228, list는 LEADER-1242). 쓰기(edit·comment·label)는 DV ops로
+  "Bash(gh issue view:*)", "Bash(gh pr view:*)",
+  "Bash(gh issue list:*)", "Bash(gh pr list:*)",
+]
+
+# 받는 종류별 모델([models], tf issue #194)은 두지 않는다 — 모든 종류가 기본(Opus).
+# 11-04 Sonnet 전환(LEADER-1068) 뒤 report·incident·decision 모두 실행당 비용·턴이 늘어 되돌렸다(사람 지시 LEADER-1161).
+
+# 사전 확인 — 할 일 없는 날엔 정기 일정을 claude 없이 끝낸다(tf issue #310). {packs} = 설치된 tf의 코어 팩 경로
+[gates]
+sweep = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+daily-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+usage-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+# 성장 점검(growth-check)은 AR이 스스로 한다(사람 지시 LEADER-1165, tf #397) — Leader 쪽 타이머·게이트는 없앴다.

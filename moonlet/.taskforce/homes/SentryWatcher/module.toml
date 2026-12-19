@@ -1,0 +1,18 @@
+interface = "taskforce/1"
+id = "SentryWatcher"
+version = "0.1.0"
+prefix = "SENTRY"
+summary = "Sentry 감시 — 매시 Moonlet Sentry 4개 프로젝트의 운영 새·회귀·급증 이슈를 GitHub issue(라벨 sentry)로 만들고, 닫힌 issue를 Sentry 상태에 맞추고, 급함·한도는 /Leader에 알린다(스크립트, claude 안 씀)"
+
+[run]
+command = ["python3", "sentry_watcher.py"]
+mode = "oneshot"
+timeout = "5m"
+
+[[timers]]
+name = "watch"
+cron = "20 * * * *"    # 매시 20분 — IssueWatcher(5분마다)·DV 타이머(0·15·30분)와 엇갈리게
+
+[[timers]]
+name = "daily"
+cron = "40 8 * * *"    # 08:40 — watch 한 번 + 지난 24시간 요약을 /Leader에 fyi로. 09:00 daily-report 실행에 같이 간다

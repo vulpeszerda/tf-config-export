@@ -1,0 +1,29 @@
+<script>
+// DV-1819 시안 자리 재기: 폰 그림(.phone) 위쪽 끝에서의 자리, 절 제목 자리, 폰 밖으로 나감·칸 넘침·글자 겹침·뜻밖의 줄바꿈.
+(() => {
+  const d = document, o = {};
+  const R = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(x => Math.round(x * 10) / 10); };
+  o.h2 = [...d.querySelectorAll('h2')].map(e => [e.textContent.slice(0, 14), R(e)[1]]);
+  o.first = [...d.querySelectorAll('.phone.first')].map(p => {
+    const t = p.getBoundingClientRect().top;
+    const rel = e => { const r = e.getBoundingClientRect(); return [e.textContent.slice(0, 18), Math.round(r.top - t), Math.round(r.bottom - t)]; };
+    const q = s => [...p.querySelectorAll(s)].map(rel);
+    return { fold: getComputedStyle(p, '::after').top, li: q('.li'), cards: q('.card'), sec: q('.sec'), mut: q('.in>.mut'), btn: q('.btn'), tab: q('.tab'), pill: q('.pill') };
+  });
+  o.clip = [];
+  d.querySelectorAll('.phone').forEach((p, i) => { const pr = p.getBoundingClientRect();
+    p.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > pr.right + 1 || r.left < pr.left - 1 || r.bottom > pr.bottom + 1) o.clip.push([i, e.tagName + '.' + e.className, e.textContent.slice(0, 20)]); });
+  });
+  o.over = [...d.querySelectorAll('.phone *,td')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map(e => [e.className || e.tagName, e.textContent.slice(0, 24), e.scrollWidth, e.clientWidth]);
+  o.ov = [];
+  d.querySelectorAll('.phone').forEach((p, i) => {
+    const w = d.createTreeWalker(p, NodeFilter.SHOW_TEXT), a = []; let n;
+    while (n = w.nextNode()) { if (!n.textContent.trim()) continue; const g = d.createRange(); g.selectNodeContents(n); [...g.getClientRects()].forEach(r => a.push([n.textContent.trim().slice(0, 16), r])); }
+    for (let x = 0; x < a.length; x++) for (let y = x + 1; y < a.length; y++) { const A = a[x][1], B = a[y][1];
+      if (A.left < B.right - 1 && B.left < A.right - 1 && A.top < B.bottom - 4 && B.top < A.bottom - 4) o.ov.push([i, a[x][0], a[y][0]]); }
+  });
+  o.figs = [...d.querySelectorAll('.fig')].map(e => [e.querySelector('.cap').textContent.slice(0, 14)].concat(R(e)));
+  o.li = [...d.querySelectorAll('.phone .li')].map(e => [e.textContent.slice(0, 16), R(e)[3]]);
+  d.body.insertAdjacentHTML('beforeend', '<pre id="dvout">' + JSON.stringify(o).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre>');
+})();
+</script>

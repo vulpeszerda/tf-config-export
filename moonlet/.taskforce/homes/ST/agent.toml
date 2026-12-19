@@ -1,0 +1,10 @@
+# model 지정 없음 = 기본(Opus). 11-03 Sonnet 전환 뒤 비용이 늘어 되돌림(LEADER-763).
+# 다시 바꾸려면 전후 실행의 run.ended 비용·턴 중앙값을 근거로 든다.
+allowed_tools = [
+  # git은 뺐다(ST-306): 홈 .git이 옮겨져 홈의 git은 인스턴스 레포를 건드린다. 커밋은 엔진 몫.
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  # 읽기만 하는 기본 명령 — LEADER-833·DV-992. 쓰기 꼴이 있는 것은 뺐다:
+  # sort(-o)·uniq(둘째 인자)·find(-delete·-exec)·sed(-i)·awk(system)·file(-C)·date(-s, 그래서 인자 없는 date만)·xargs·env·sh·python3.
+  "Bash(ls:*)", "Bash(wc:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(cat:*)", "Bash(diff:*)",
+  "Bash(stat:*)", "Bash(pwd)", "Bash(date)", "Bash(which:*)",
+]

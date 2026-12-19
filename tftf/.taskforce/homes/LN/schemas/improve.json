@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": [],
+  "properties": {
+    "observation": {
+      "type": "string"
+    },
+    "suggestion": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

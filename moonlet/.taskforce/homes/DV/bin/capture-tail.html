@@ -1,0 +1,27 @@
+<script>
+// DV-223 캡처 점검: 주소 끝 #m 이면 점검 JSON을 <pre id="dvout">로(폭 고정 없음 — 창 폭 그대로).
+(() => {
+  if (location.hash !== '#m') return;
+  const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+  const dupIds = ids.filter((v, i) => ids.indexOf(v) !== i);
+  const overlap = [];
+  document.querySelectorAll('svg').forEach((svg, si) => {
+    const t = [...svg.querySelectorAll('text')].map(e => [e.textContent.trim(), e.getBoundingClientRect()]);
+    for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) {
+      const a = t[i][1], b = t[j][1];
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap.push(si + ':' + t[i][0] + ' / ' + t[j][0]);
+    }
+    const sr = svg.getBoundingClientRect();
+    t.forEach(([s, r]) => { if (r.right > sr.right + 1 || r.left < sr.left - 1) overlap.push(si + ':out:' + s.slice(0, 20)); });
+  });
+  const vw = window.innerWidth, wide = [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > vw + 1).map(e => e.tagName + ':' + Math.round(e.getBoundingClientRect().right));
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = '16px -apple-system,"Apple SD Gothic Neo",sans-serif';
+  const ko = c.measureText('가나다').width, tofu = c.measureText('\u{10FFFD}\u{10FFFD}\u{10FFFD}').width;
+  const fontOk = document.fonts.check('16px "Apple SD Gothic Neo"', '가');
+  const svgs = [...document.querySelectorAll('svg')].map(s => { const r = s.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height), s.querySelectorAll('*').length]; });
+  const right = Math.max(...[...document.body.querySelectorAll('*')].map(e => e.getBoundingClientRect().right));
+  const out = { h: document.documentElement.scrollHeight, w: document.documentElement.scrollWidth, vw, right: Math.round(right), dupIds, overlap, wide, svgs, koW: ko, tofuW: tofu, fontOk };
+  document.body.insertAdjacentHTML('beforeend', '<pre id="dvout">' + JSON.stringify(out) + '</pre>');
+})();
+</script>

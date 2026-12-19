@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["route"],
+  "properties": {
+    "route": {"type": "string"},
+    "concern": {"type": "string"},
+    "human_request": {"type": "boolean"}
+  }
+}

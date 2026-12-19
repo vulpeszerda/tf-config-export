@@ -1,0 +1,5 @@
+allowed_tools = ["Bash(tf:*)", "Bash(git:*)", "Read", "Write", "Edit", "Glob", "Grep"]
+
+# 정기 compact에서 지난 compact 뒤 knowledge/가 안 바뀌었으면 claude 없이 done(issue #193, ST-10 — 형식은 AU agent.toml 참고)
+[gates]
+compact = ["python3", "tools/compact-gate.py"]

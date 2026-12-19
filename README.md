@@ -5,6 +5,16 @@
 
 엔진: `taskforce @ git+ssh://git@github.com/vulpeszerda/taskforce-engine.git@03029a0c908d3ff6c87f80d6a3f747693d37142e` (각 폴더 `TF_VERSION.txt`)
 
+## 프롬프트가 만들어지는 순서
+모듈이 깨어날 때 Claude에 넘어가는 시스템 프롬프트(`engine/agent_module.py`의 `system_prompt()`):
+1. 규칙 머리말(`RULES_HEAD`) + 엔진이 겹쳐 쌓은 규칙 — 바깥 규칙 → 층 규칙(`.taskforce/rules.md`) → 모듈 `CHARTER.md` → `RULES.md` → `GOALS.md`
+2. 모듈 플레이북 `MODULE.md`
+3. 엔진 공통 안내(`TF_GUIDE`)·글쓰기 기준(`WRITING_GUIDE`) — `engine/agent_module.py` 안 문자열
+4. 홈 `skills/*/SKILL.md`는 목록만 보이고 쓸 때 읽힘
+
+`engine/packs/`는 엔진에 들어 있는 코어 팩(Leader AR AU DV LN ST의 기본 프롬프트)입니다. `tf init`이 홈을 만들 때 이것을 씨앗으로 씁니다.
+인스턴스의 홈 파일은 거기서 자란 것입니다.
+
 ## 들어 있는 것
 ```
 <인스턴스>/

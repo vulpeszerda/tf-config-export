@@ -1,0 +1,24 @@
+interface = "taskforce/1"
+id = "LN"
+version = "0.1.0"
+summary = "학습 — 결과·피드백에서 배울 것을 찾아 개정을 제안한다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "30m"
+
+[[accepts]]
+kind = "signal"
+schema = "schemas/signal.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"
+
+[[timers]]
+name = "learn"
+cron = "10 */12 * * *"
+# 12시간마다(지역 00:10·12:10). 코어 팩 기본값(12시간, tf #142)으로 되돌렸다(사람 지시 LEADER-1122, LN-359).
+# 그 전 매시 주기(LEADER-824)는 임시였고, learn 309회 중 82%가 "새 근거 없음"으로 끝났다.
+# 10분은 AU(감사 모듈)의 40분 실행과 겹치지 않게 둔 것이다.

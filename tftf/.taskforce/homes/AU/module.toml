@@ -1,0 +1,23 @@
+interface = "taskforce/1"
+id = "AU"
+version = "0.1.0"
+summary = "감사 — 모듈 사이 구조를 의심하고 더 단순한 방법을 제안한다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "30m"
+
+[[accepts]]
+kind = "audit-request"
+schema = "schemas/audit-request.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"
+
+[[timers]]
+name = "audit"
+# 하루 2회(12h) — 사람 지시 LEADER-878, tf 팩 기본값 #142. 매시 임시 주기(LEADER-824)는 끝냄(LEADER-1065, AU-133).
+# 09:40 = Leader usage-report(09:15) 뒤라 그 보고를 근거로 읽는다. 40분이라 LN 매시 10분과 안 겹침.
+cron = "40 9,21 * * *"

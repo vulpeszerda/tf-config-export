@@ -1,0 +1,14 @@
+interface = "taskforce/1"
+id = "IssueWatcher"
+version = "0.1.0"
+prefix = "IWATCH"  # 티켓 번호 접두어(IWATCH-12). 엔진이 접두어를 대문자·숫자 2~8자로 제한해 ISSUEWATCHER(12자)는 못 쓴다
+summary = "Moonlet issue 감시 — 5분마다 Moonlet 레포의 열린 issue를 하나 골라(동시 6건, 레포 주인이 올린 것만) DV에 처리(moonlet-fix)를 넘긴다(스크립트, claude 안 씀)"
+
+[run]
+command = ["python3", "issue_watcher.py"]
+mode = "oneshot"
+timeout = "5m"
+
+[[timers]]
+name = "watch"
+cron = "*/5 * * * *"

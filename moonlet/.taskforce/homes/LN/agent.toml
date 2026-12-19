@@ -1,0 +1,20 @@
+# model = "sonnet"을 LEADER-763으로 지웠다(기본 Opus로 되돌림): 11-03 Sonnet 전환 뒤
+# 실행당 턴·비용이 오히려 늘었다(그리핀 비교, tf issue #392). 다시 바꾸려면 전후 run.ended의
+# 비용·턴 중앙값을 근거로 든다.
+
+# allowed_tools는 기본 목록을 대체하니 기본(tf·Read·Write·Edit·Glob·Grep)도 함께 적는다.
+allowed_tools = [
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  # 읽기만 하는 기본 명령 — LEADER-833·DV-992. 쓰기 꼴이 있는 것은 뺐다:
+  # sort(-o)·uniq(둘째 인자)·find(-delete·-exec)·sed(-i)·awk(system)·file(-C)·date(-s, 그래서 인자 없는 date만)·xargs·env·sh·python3.
+  "Bash(ls:*)", "Bash(wc:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(cat:*)", "Bash(diff:*)",
+  "Bash(stat:*)", "Bash(pwd)", "Bash(date)", "Bash(which:*)",
+  # learn 끝의 게이트 상태 다시 맞추기(tf issue #526·#528, LN-353·LN-359) — 홈 래퍼가 팩 learn-gate.py --resync만 부른다.
+  # 상태 파일 notes/learn-gate.json만 쓴다. 팩 절대 경로를 직접 부르는 꼴은 무인 실행에서 막혀 뺐다(#528).
+  "Bash(python3 tools/gate-resync.py:*)",
+]
+
+# 홈에 agent.toml이 있으면 엔진이 팩의 agent.toml을 읽지 않는다(파일째 가려짐, LN-196).
+# 코어 팩의 learn gate(장부가 지난 learn 뒤 그대로면 claude 없이 끝냄)를 여기 옮겨 와야 적용된다.
+[gates]
+learn = ["python3", "{packs}/LN/tools/learn-gate.py"]

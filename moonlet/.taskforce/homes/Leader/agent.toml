@@ -1,0 +1,22 @@
+# 모든 종류가 기본 모델(Opus)로 돈다. report·incident·decision의 sonnet 지정(LEADER-387)은 LEADER-763에서 지웠다 —
+# sonnet이 턴을 더 써서 실행당 비용이 올랐다(report $0.20→$0.41). 다시 바꾸려면 전후 숫자(run.ended 비용·턴 중앙값)를 근거로.
+
+# 허용 목록 — 쓰면 엔진 기본 목록을 대체하므로 기본 6개를 맨 앞에 함께 둔다(LEADER-834, DV-992).
+allowed_tools = [
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  # 읽기만 하는 기본 명령 — LEADER-833·DV-992. 쓰기 꼴이 있는 것은 뺐다:
+  # sort(-o)·uniq(둘째 인자)·find(-delete·-exec)·sed(-i)·awk(system)·file(-C)·date(-s, 그래서 인자 없는 date만)·xargs·env·sh·python3.
+  "Bash(ls:*)", "Bash(wc:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(cat:*)", "Bash(diff:*)",
+  "Bash(stat:*)", "Bash(pwd)", "Bash(date)", "Bash(which:*)",
+  # 홈 스크립트 두 꼴만(LEADER-833 측정: 장부 덧붙이기 `cat >>`·`python3 -c`·`sh -c`가 24시간 9번 막힘).
+  # append.py는 notes/ 아래 .md에만 쓴다. directive-cost.sh는 tf observe를 읽기만 한다.
+  "Bash(python3 tools/append.py:*)",
+  "Bash(sh scripts/directive-cost.sh:*)",
+]
+
+# 정기 일정 사전 확인 gate(tf #310, a6d82a1) — 홈에 agent.toml이 있으면 코어 팩 것은 전혀 읽지 않아(DV-623) 직접 둔다.
+# 할 일 없는 날 claude를 띄우지 않고 끝낸다. {packs}는 엔진이 설치된 코어 팩 경로로 치환한다.
+[gates]
+sweep = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+daily-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+usage-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]

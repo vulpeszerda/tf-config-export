@@ -1,0 +1,8 @@
+allowed_tools = [
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  # tf issue·PR 원문 읽기 — 읽기 전용만(LEADER-1228, LN-392). 쓰기 명령(edit·comment·label)은 넣지 않는다.
+  "Bash(gh issue view:*)", "Bash(gh pr view:*)",
+]
+
+[gates]
+learn = ["python3", "{packs}/LN/tools/learn-gate.py"]   # 코어 팩 스크립트(tf issue #310). 장부가 그대로면 exit 0

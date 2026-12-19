@@ -1,0 +1,14 @@
+interface = "taskforce/1"
+id = "MW"
+version = "0.1.0"
+prefix = "MW"  # 티켓 번호 접두어(MW-12)
+summary = "Moonlet issue 감시 — 5분마다 Moonlet 레포의 열린 issue를 하나 골라(동시 1건, 레포 주인이 올린 것만) DV에 처리(moonlet-fix)를 넘긴다(스크립트, claude 안 씀)"
+
+[run]
+command = ["python3", "mw.py"]
+mode = "oneshot"
+timeout = "5m"
+
+[[timers]]
+name = "watch"
+cron = "*/5 * * * *"

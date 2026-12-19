@@ -1,0 +1,13 @@
+interface = "taskforce/1"
+id = "EW"
+version = "0.7.0"
+summary = "엔진 감시 — 5분마다 tf 엔진 레포·agentport 레포의 열린 issue 가운데 Leader 판정(accepted)을 받은 것을 골라(두 레포 합쳐 동시 2건까지, 선행 issue 고려) DV에 처리(engine-fix)를 넘긴다(스크립트, claude 안 씀)"
+
+[run]
+command = ["python3", "ew.py"]
+mode = "oneshot"
+timeout = "5m"
+
+[[timers]]
+name = "watch"
+cron = "*/5 * * * *"

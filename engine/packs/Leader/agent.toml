@@ -1,0 +1,5 @@
+# 사전 확인 — 할 일 없는 날엔 정기 일정을 claude 없이 끝낸다(issue #310). {packs} = 설치된 tf의 코어 팩 경로(issue #263)
+[gates]
+sweep = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+daily-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]
+usage-report = ["python3", "{packs}/Leader/tools/timer-gate.py"]

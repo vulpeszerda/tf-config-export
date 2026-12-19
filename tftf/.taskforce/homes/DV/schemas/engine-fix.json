@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "issue"
+  ],
+  "properties": {
+    "issue": {
+      "type": "integer"
+    },
+    "repo": {
+      "type": "string",
+      "enum": [
+        "vulpeszerda/taskforce-engine",
+        "vulpeszerda/agentport"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

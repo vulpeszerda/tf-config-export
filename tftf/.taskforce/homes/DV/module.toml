@@ -1,0 +1,34 @@
+interface = "taskforce/1"
+id = "DV"
+version = "0.1.0"
+summary = "구축·운영 — 승인된 모듈을 설치·반영하고, 엔진 문제를 GitHub issue로 올린다"
+
+[run]
+command = ["python3", "-m", "taskforce.sdk.agent_module"]
+mode = "oneshot"
+timeout = "2h"
+concurrency = 3  # EW ew.py MAX_IN_PROGRESS(engine-fix 상한 2) + 1 — 남는 한 자리는 짧은 ops·engine-issue 몫(DV-6, DV-110)
+
+[[timers]]
+name = "upgrade-check"  # tf 새 버전·넘길 팩 변경 확인(issue #120, DV-87) — agent.toml gates가 먼저 보고, 할 것이 없으면 claude 없이 끝난다
+every = "1d"
+
+[[accepts]]
+kind = "build"
+schema = "schemas/build.json"
+
+[[accepts]]
+kind = "engine-issue"
+schema = "schemas/engine-issue.json"
+
+[[accepts]]
+kind = "engine-fix"
+schema = "schemas/engine-fix.json"
+
+[[accepts]]
+kind = "ops"
+schema = "schemas/ops.json"
+
+[[accepts]]
+kind = "improve"
+schema = "schemas/improve.json"

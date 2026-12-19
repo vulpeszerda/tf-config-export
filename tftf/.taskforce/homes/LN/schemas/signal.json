@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "subject": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "result",
+        "feedback",
+        "retro"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

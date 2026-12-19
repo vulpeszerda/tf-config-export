@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string"
+    },
+    "suspicion": {
+      "type": "string"
+    }
+  },
+  "required": []
+}

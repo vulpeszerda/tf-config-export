@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": [],
+  "anyOf": [
+    {"required": ["issue"]},
+    {"required": ["directive"]}
+  ],
+  "properties": {
+    "issue": {
+      "type": "integer"
+    },
+    "directive": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

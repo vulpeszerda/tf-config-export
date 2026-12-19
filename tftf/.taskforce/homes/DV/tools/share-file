@@ -1,0 +1,33 @@
+#!/bin/bash
+# share-file — 사람이 쓰는 공유 스킬(~/.claude/skills/share-file)을 모듈이 한 줄로 부르게 하는 래퍼(DV-59, 승인 LEADER-833).
+# 쓰는 법:
+#   share-file <파일 절대경로>   → "url: https://…/files/<hash>" 출력(공개 링크, 같은 내용이면 같은 URL)
+#   share-file list <문자열>     → hash·파일명에 그 문자열이 든 줄만(대소문자 무시)
+#   share-file list              → 최근 공유 20줄 + 전체 개수 (전부: share-file list --all) (DV-472·473)
+#   share-file unshare <hash>    → 링크 내리기
+# 관리 토큰은 devops .env에서 읽어 환경변수로만 넘긴다 — 출력·로그에 찍지 않는다.
+set -euo pipefail
+REPO="${SHARE_FILE_REPO:-$HOME/workspace/devops}"
+UV="${SHARE_FILE_UV:-$HOME/.local/bin/uv}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+LIST_ARGS=()
+
+case "${1:-}" in
+  ""|-h|--help) sed -n '2,8p' "$0"; exit 2 ;;
+  list) shift; LIST_ARGS=("$@"); set -- --json file_list ;;
+  unshare) [ -n "${2:-}" ] || { echo "hash가 필요해요: share-file unshare <hash>" >&2; exit 2; }; set -- file_unshare "$2" ;;
+  *) f="$1"; [ -f "$f" ] || { echo "파일이 없어요: $f" >&2; exit 1; }
+     set -- file_share "$(cd "$(dirname "$f")" && pwd)/$(basename "$f")" ;;
+esac
+
+curl -fsS -m 5 http://127.0.0.1:8000/healthz >/dev/null 2>&1 || { echo "ingress가 떠 있지 않아요(127.0.0.1:8000/healthz) — 사람에게 알리세요" >&2; exit 1; }
+INGRESS_ADMIN_TOKEN="$(grep -E '^PROXY_ADMIN_TOKEN=' "$REPO/.env" | cut -d= -f2-)"
+[ -n "$INGRESS_ADMIN_TOKEN" ] || { echo "관리 토큰을 못 찾았어요($REPO/.env)" >&2; exit 1; }
+export INGRESS_ADMIN_TOKEN
+cd "$REPO/ingress"
+if [ "${2:-}" = file_list ]; then
+  "$UV" run -q --with-requirements requirements.txt --python 3.11 python -m app "$@" \
+    | SHARE_DIR="${SHARE_DIR:-$REPO/.share}" python3 "$HERE/share-file-list.py" ${LIST_ARGS[@]+"${LIST_ARGS[@]}"}
+  exit "${PIPESTATUS[0]}"
+fi
+exec "$UV" run -q --with-requirements requirements.txt --python 3.11 python -m app "$@"

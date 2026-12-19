@@ -1,0 +1,11 @@
+# 기본 도구(tf + 파일 도구)에 share-file(사람 보고 HTML 공유 링크 — DV-59, AU-6)을 더한다.
+allowed_tools = [
+  "Bash(tf:*)", "Read", "Write", "Edit", "Glob", "Grep",
+  "Bash(/Users/stella/workspace/tftf/.taskforce/homes/DV/tools/share-file:*)",
+]
+
+# 정기 audit의 "새 근거 없음" 확인을 claude 없이 — 근거가 없으면 기록만 남기고 done(issue #193·#223, AU-55)
+# 팩 gate를 홈 래퍼로 감싸 no-red-test 점검(DV 머지 관문을 건너뛴 PR 세기 — AU-195)을 더한다. 판정은 팩 것 그대로.
+# (소음 빼기는 tf issue #340으로 팩에 들어감. 프롬프트 크기는 감사 때 스킬 rules-and-prompt-check가 본다 — AU-150)
+[gates]
+audit = ["python3", "tools/audit-gate.py", "{packs}/AU/tools/audit-gate.py"]
