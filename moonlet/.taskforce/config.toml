@@ -1,0 +1,27 @@
+# taskforce 층 설정 (OPERATIONS D12 기본값)
+layer = "/"
+instance = "moonlet"
+leader = "Leader"
+auditor = "AU"
+registrar = "DV"
+heartbeat = "30s"
+aging = "24h"
+fyi_wait = "1h"           # 알림 티켓(--fyi)만 쌓였을 때 이만큼 지나면 깨움(issue #258 기본 6h) — 사람 지시(Discord, 2026-11-03)
+alive_interval = "60s"
+alive_misses = 3
+max_concurrency = 10      # DV 개발 자리 2→6으로 늘리며 4→10(기기 전체 Claude 세션 상한 10에 맞춤) — 사람 지시(대화, 2026-11-06)
+tempfail_backoff_max = "30m"  # 환경 실패(종료 코드 75)로 쉬는 시간의 최대 — 1분부터 두 배씩(issue #48)
+events_keep = "90d"       # 관찰 기록 보존
+attach_keep = "30d"       # 닫힌 티켓의 첨부 보존(참조가 남아 있으면 유지)
+backup_every = "1d"       # tickets.db 사본 주기
+backup_keep = 7           # 남길 사본 수
+
+# 훅 — 관찰 기록 사건을 바깥 프로그램에 전달(docs/ENGINE.md 5-1절). 사람만 바꾼다.
+# [[hooks]]
+# on = ["ticket.created", "ticket.transition", "ticket.progress"]   # "*"이면 엔진의 모든 사건
+# command = ["./hooks/notify.sh"]      # 또는 url = "http://127.0.0.1:8787/hook"
+
+# 로그인 끊김처럼 쉼(종료 코드 75)이 이어지면 맥에 한 번 알림 — tf issue #500 문서 예시, Leader 판정 LEADER-1251(moonlet.DV-6912)
+[[hooks]]
+on = ["module.backoff"]
+command = ["python3", "/Users/stella/workspace/moonlet/.taskforce/hooks/backoff-alert.py"]

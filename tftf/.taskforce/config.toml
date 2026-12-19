@@ -1,0 +1,21 @@
+# taskforce 층 설정 (OPERATIONS D12 기본값)
+layer = "/"
+leader = "Leader"
+auditor = "AU"
+registrar = "DV"
+heartbeat = "30s"
+aging = "24h"
+fyi_wait = "1h"           # 알림 티켓(--fyi)만 쌓였을 때 이만큼 지나면 깨움(issue #258 기본 6h) — 사람 지시(Discord, 2026-11-03)
+alive_interval = "60s"
+alive_misses = 3
+events_keep = "90d"       # 관찰 기록 보존
+attach_keep = "30d"       # 닫힌 티켓의 첨부 보존(참조가 남아 있으면 유지)
+backup_every = "1d"       # tickets.db 사본 주기
+backup_keep = 7           # 남길 사본 수
+peers = ["moonlet"]       # @peer:<인스턴스>로 지시를 넘길 수 있는 다른 인스턴스(tf issue #505) — 사람 승인 tftf.UP-154, 반영 tftf.DV-566
+
+# 모듈이 일시 실패로 오래 쉬면(attempt 8, 약 2시간) 이 Mac 화면에 한 번 알림 — 사람 승인 tftf.UP-146, 설치 tftf.DV-552
+[[hooks]]
+on = ["module.backoff", "module.backoff_ended"]
+command = ["/Users/stella/workspace/tftf/.venv/bin/python", "/Users/stella/workspace/tftf/hooks/backoff-alert.py"]
+timeout = "15s"

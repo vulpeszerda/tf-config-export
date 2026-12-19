@@ -1,0 +1,10 @@
+secrets.toml
+tickets.db*
+runs/
+events.jsonl
+attachments/
+backups/
+homes/
+api.sock
+rules.inherited.md
+goals.inherited.md

@@ -1,0 +1,5 @@
+#!/bin/sh
+# moonlet tf 엔진·사람 창구 래퍼 — 이 인스턴스의 venv에 설치된 tf를 쓴다(클론 없음).
+# tf 갱신: .venv/bin/pip install --force-reinstall --no-deps "git+ssh://git@github.com/vulpeszerda/taskforce-engine.git@main"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec "$ROOT/.venv/bin/taskforce" "$@"

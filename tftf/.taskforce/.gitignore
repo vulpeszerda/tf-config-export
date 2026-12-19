@@ -1,0 +1,11 @@
+secrets.toml
+tickets.db*
+runs/
+events.jsonl
+attachments/
+homes/
+api.sock
+board.html
+backups/
+rules.inherited.md
+hook-state/
